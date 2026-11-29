@@ -157,14 +157,17 @@ html, body {
 
 /* The site's background picture, dimmed. One rule for the background itself
    and for .nav-cover, which only works if it is drawn exactly the same way:
-   change the background here and both follow. */
+   change the background here and both follow. Both are fixed boxes the size
+   of the whole window, scrollbar or not, and the picture is fitted to that
+   box. (Not background-attachment: fixed, which fits it to the part of the
+   window beside the scrollbar instead: the picture then jumped and rescaled
+   whenever a page's scrollbar came or went.) */
 .bg-grandbend::before,
 .nav-cover::before {
   content: '';
   background-image: url('/assets/grandbend.jpg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
   background-repeat: no-repeat;
   filter: brightness(0.1) contrast(0.8) saturate(1.5);
 }
