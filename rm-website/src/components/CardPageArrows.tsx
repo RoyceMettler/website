@@ -35,11 +35,15 @@ const Arrow: React.FC<{
       aria-label={`${left ? "Previous" : "Next"}: ${page.name}`}
       className={`group pointer-events-auto flex items-center justify-center text-white/80 transition-colors duration-200 hover:text-indigo-300 ${className}`}
     >
-      {/* Just the chevron, turning indigo on hover. (It doesn't grow: in
-          Firefox the scaling looked choppy however it was done.) */}
+      {/* Just the chevron. On hover it turns indigo and nudges 6px the way
+          it points. (It doesn't grow: in Firefox the scaling looked choppy
+          however it was done.) On a layer of its own, so the nudge glides
+          rather than stepping a whole pixel at a time. */}
       <svg
         viewBox="0 0 24 24"
-        className={iconClassName}
+        className={`${iconClassName} [will-change:transform] [transition:transform_300ms_cubic-bezier(0.4,0,0.2,1)] ${
+          left ? "group-hover:[transform:translateX(-6px)]" : "group-hover:[transform:translateX(6px)]"
+        }`}
         fill="none"
         stroke="currentColor"
         strokeWidth={1.5}
