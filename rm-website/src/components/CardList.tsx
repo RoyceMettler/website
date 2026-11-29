@@ -39,6 +39,39 @@ export const cardsInViewingOrder: CardData[] = [
   ...cards.slice(firstShown + 1).reverse(),
 ];
 
+/** A page that a card leads to (not an outside link like YouTube). */
+export type CardPage = { link: string; name: string };
+
+/**
+ * The card pages in the carousel's left-to-right order (the phone list's
+ * top-to-bottom order), leaving out cards that are only outside links. The
+ * arrows on each of these pages step through them, wrapping round at the ends.
+ */
+export const cardPages: CardPage[] = cardsInViewingOrder
+  .filter((card) => !card.external)
+  .map((card) => ({ link: card.link, name: card.label.replace(/\s*\n\s*/g, " ") }));
+
+const cardPageIndex = (path: string) => cardPages.findIndex((page) => page.link === path);
+
+/** The pages before and after `path` (normalized), or null if it isn't a card page. */
+export function cardPageNeighbors(path: string): { prev: CardPage; next: CardPage } | null {
+  const i = cardPageIndex(path);
+  if (i < 0) return null;
+  const n = cardPages.length;
+  return { prev: cardPages[(i + n - 1) % n], next: cardPages[(i + 1) % n] };
+}
+
+/** 1 if `to` is the card page after `from`, -1 if it's the one before, else 0. */
+export function cardPageStep(from: string, to: string): 1 | -1 | 0 {
+  const n = cardPages.length;
+  const i = cardPageIndex(from);
+  const j = cardPageIndex(to);
+  if (i < 0 || j < 0 || n < 3) return 0;
+  if (j === (i + 1) % n) return 1;
+  if (j === (i + n - 1) % n) return -1;
+  return 0;
+}
+
 /**
  * The widest a card image is ever drawn on this screen, in real pixels: about
  * one screen width (a card at the near side of the ring, or a full-width card

@@ -58,7 +58,7 @@ const Contact: React.FC = () => {
           <motion.div
             initial={spawn.initial}
             animate={spawn.animate}
-            className="w-[min(90vw,theme(maxWidth.6xl))] mx-auto bg-black/70 p-10 md:p-16 phone:p-5 tall-phone:p-6 rounded-3xl shadow-2xl overflow-hidden phone:flex phone:flex-col phone:justify-evenly phone:min-h-[calc(100svh-6.25rem)]"
+            className="w-[min(calc(100vw-11rem),theme(maxWidth.6xl))] phone:w-[calc(100vw-5.5rem)] mx-auto bg-black/70 p-10 md:p-16 phone:p-5 tall-phone:p-6 rounded-3xl shadow-2xl overflow-hidden phone:flex phone:flex-col phone:justify-evenly phone:min-h-[calc(100svh-6.25rem)]"
           >
             <motion.h2
               custom={0}

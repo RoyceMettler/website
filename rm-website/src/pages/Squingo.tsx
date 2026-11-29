@@ -22,7 +22,7 @@ const Squingo: React.FC = () => {
   const spawn = usePageSpawn();
   return (
     <div className="relative z-10 pt-[var(--page-top)] pb-20 min-h-screen text-white overflow-hidden">
-      <div className="w-full px-12 md:px-20 lg:px-32">
+      <div className="w-full px-12 md:px-24 lg:px-40">
         <motion.div
           initial={spawn.initial}
           animate={spawn.animate}

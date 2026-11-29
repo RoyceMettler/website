@@ -6,6 +6,7 @@ import { AnimatePresence, useReducedMotion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import { CarouselKeeper } from "./components/CarouselKeepAlive";
 import PageTransition, { getDirection, normalizePath } from "./components/PageTransition";
+import CardPageArrows from "./components/CardPageArrows";
 import HomePage from "./pages/HomePage";
 import About from "./pages/About";
 import Blog from "./pages/Blog";
@@ -95,6 +96,8 @@ function App() {
       </PageTransition>
       </AnimatePresence>
       </div>
+      {/* Previous/next arrows on the pages the carousel leads to. */}
+      <CardPageArrows path={path} direction={direction} reduced={reduced} />
     </div>
   );
 }
