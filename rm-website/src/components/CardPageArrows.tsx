@@ -21,24 +21,28 @@ import { leaveSeconds, type Direction } from "./PageTransition";
 const Arrow: React.FC<{
   page: CardPage;
   side: "left" | "right";
-  /** Where it sits (and how big it is). */
+  /** Where it sits and how big its clickable box is. */
   className: string;
+  /** The chevron's size. */
+  iconClassName: string;
   /** Show where it goes on hover (larger screens). */
   tooltip?: boolean;
-}> = ({ page, side, className, tooltip = false }) => {
+}> = ({ page, side, className, iconClassName, tooltip = false }) => {
   const left = side === "left";
   return (
     <Link
       to={page.link}
       aria-label={`${left ? "Previous" : "Next"}: ${page.name}`}
-      className={`group pointer-events-auto flex items-center justify-center rounded-full border border-white/15 bg-black/45 text-white/80 shadow-lg transition-colors duration-200 hover:border-indigo-300/40 hover:bg-black/70 hover:text-indigo-300 ${className}`}
+      className={`group pointer-events-auto flex items-center justify-center text-white/80 transition-colors duration-200 hover:text-indigo-300 ${className}`}
     >
+      {/* Just the chevron. On hover it grows exactly like a carousel card
+          (Card: scale-105 over 600ms, ease-in-out). */}
       <svg
         viewBox="0 0 24 24"
-        className="size-4 md:size-5"
+        className={`${iconClassName} drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] transition-transform duration-600 ease-in-out group-hover:scale-105`}
         fill="none"
         stroke="currentColor"
-        strokeWidth={2.25}
+        strokeWidth={1.5}
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden
@@ -93,30 +97,32 @@ const CardPageArrows: React.FC<Props> = ({ path, direction, reduced }) => {
       {/* Larger screens. Its own layer over the page (z-30, under the
           navbar's z-50), as wide as the window, scrollbar or not, like the
           pages (see App.tsx), so the arrows sit in the margins the pages
-          leave for them: 44px, centred 48px in from each side. */}
+          leave for them, centred 48px in from each side. */}
       <div className="fixed left-0 top-0 h-full w-screen z-30 pointer-events-none phone:hidden" style={fade}>
         <Arrow
           page={neighbors.prev}
           side="left"
           tooltip
-          className="absolute left-[26px] top-1/2 -translate-y-1/2 size-11 backdrop-blur-sm"
+          className="absolute left-5 top-1/2 -translate-y-1/2 size-14"
+          iconClassName="size-14"
         />
         <Arrow
           page={neighbors.next}
           side="right"
           tooltip
-          className="absolute right-[26px] top-1/2 -translate-y-1/2 size-11 backdrop-blur-sm"
+          className="absolute right-5 top-1/2 -translate-y-1/2 size-14"
+          iconClassName="size-14"
         />
       </div>
 
       {/* Phones: a bar along the bottom (3rem tall; pages leave room for it),
           dark and blurred like the navbar's strip at the top. */}
       <div
-        className="hidden phone:flex fixed inset-x-0 bottom-0 z-30 h-12 items-center justify-between px-3 bg-black/60 backdrop-blur-md border-t border-white/10"
+        className="hidden phone:flex fixed inset-x-0 bottom-0 z-30 h-12 items-center justify-between px-2 bg-black/60 backdrop-blur-md border-t border-white/10"
         style={fade}
       >
-        <Arrow page={neighbors.prev} side="left" className="size-[34px]" />
-        <Arrow page={neighbors.next} side="right" className="size-[34px]" />
+        <Arrow page={neighbors.prev} side="left" className="size-11" iconClassName="size-10" />
+        <Arrow page={neighbors.next} side="right" className="size-11" iconClassName="size-10" />
       </div>
     </>
   );

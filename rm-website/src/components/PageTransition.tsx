@@ -10,7 +10,7 @@
 // Forward behave the same as clicking a link. A direct load plays nothing.
 
 import React, { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useIsPresent, type Transition, type Variants } from "framer-motion";
+import { motion, type Transition, type Variants } from "framer-motion";
 import ScrollManager from "./ScrollManager";
 import { cardPageStep } from "./CardList";
 import { pageTop } from "../utils/dom";
@@ -143,10 +143,12 @@ const clipToViewport = (el: HTMLElement) => {
 
 /**
  * For a sliding element that is in the normal page flow (not position:fixed):
- * while it slides out, and while it slides in at a scrolled position, show
- * only the one screenful that is (or will be) in view. Otherwise a long page
- * drags the content above or below the viewport through view during the
- * slide, which reads as a scroll rather than the page leaving or arriving.
+ * while it slides in at a scrolled position, show only the one screenful it
+ * lands on, rather than dragging the content above or below that through
+ * view on the way. A page sliding out is left whole: a scrolled-down page
+ * dropping away for Portfolio then shows what was above it coming back into
+ * view, like the page scrolling itself back up, instead of a slice cut off at
+ * the top of the window.
  */
 export function useViewportSliceClip(
   ref: React.RefObject<HTMLElement | null>,
@@ -154,9 +156,7 @@ export function useViewportSliceClip(
   /** False for a layer mounted after the page arrived (layout switch). */
   arriving = true
 ) {
-  const isPresent = useIsPresent();
   const { direction, reduced } = useContext(PageTransitionContext);
-  const leaving = useRef(false);
 
   // Arriving from above (Portfolio coming back), possibly at a scrolled
   // position: ScrollManager has already set the scroll (its layout effect runs
@@ -168,7 +168,7 @@ export function useViewportSliceClip(
     clipToViewport(el);
     // Lift it once the slide is done, or as soon as the visitor scrolls.
     const unclip = () => {
-      if (!leaving.current) el.style.clipPath = "";
+      el.style.clipPath = "";
       cleanup();
     };
     const timer = setTimeout(unclip, (ENTER_SECONDS + 0.1) * 1000);
@@ -183,19 +183,6 @@ export function useViewportSliceClip(
     // Mount only: the slice is fixed when the page arrives.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // Leaving: freeze the slice that is on screen when the exit starts.
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!enabled || isPresent || !el) return;
-    leaving.current = true;
-    clipToViewport(el);
-    // If the page comes back mid-exit (navigating straight back), unclip.
-    return () => {
-      leaving.current = false;
-      el.style.clipPath = "";
-    };
-  }, [enabled, isPresent, ref]);
 }
 
 type Props = {
