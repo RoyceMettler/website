@@ -1,9 +1,13 @@
 // src/components/CardPageArrows.tsx
 //
-// The arrows at the sides of each card page (a page the carousel links to):
-// the left one goes to the card before it on the carousel, the right one to
-// the card after it, wrapping round at the ends. The page then slides out
-// sideways and the other one slides in (PageTransition's "toNext"/"toPrev").
+// The arrows on each card page (a page the carousel links to): the left one
+// goes to the card before it on the carousel, the right one to the card
+// after it, wrapping round at the ends. The page then slides out sideways and
+// the other one slides in (PageTransition's "toNext"/"toPrev").
+//
+// Larger screens: one arrow in each side margin, half way down the window.
+// Phones: both in a bar along the bottom of the screen, styled like the
+// navbar's strip at the top.
 //
 // Rendered once, outside the pages, so the arrows stay put while the pages
 // slide under them. They only fade, out when you leave the card pages (for
@@ -14,18 +18,20 @@ import { Link } from "react-router-dom";
 import { cardPageNeighbors, type CardPage } from "./CardList";
 import { leaveSeconds, type Direction } from "./PageTransition";
 
-const Arrow: React.FC<{ page: CardPage; side: "left" | "right" }> = ({ page, side }) => {
+const Arrow: React.FC<{
+  page: CardPage;
+  side: "left" | "right";
+  /** Where it sits (and how big it is). */
+  className: string;
+  /** Show where it goes on hover (larger screens). */
+  tooltip?: boolean;
+}> = ({ page, side, className, tooltip = false }) => {
   const left = side === "left";
   return (
     <Link
       to={page.link}
       aria-label={`${left ? "Previous" : "Next"}: ${page.name}`}
-      // In the page's side margin, half way down the window. Phones: 30px,
-      // 4px from the edge (pages have 48px margins there); larger screens:
-      // 44px, centred 48px in.
-      className={`group pointer-events-auto absolute top-1/2 -translate-y-1/2 ${
-        left ? "left-1 md:left-[26px]" : "right-1 md:right-[26px]"
-      } flex size-[30px] md:size-11 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white/80 shadow-lg backdrop-blur-sm transition-colors duration-200 hover:border-indigo-300/40 hover:bg-black/70 hover:text-indigo-300`}
+      className={`group pointer-events-auto flex items-center justify-center rounded-full border border-white/15 bg-black/45 text-white/80 shadow-lg transition-colors duration-200 hover:border-indigo-300/40 hover:bg-black/70 hover:text-indigo-300 ${className}`}
     >
       <svg
         viewBox="0 0 24 24"
@@ -39,14 +45,15 @@ const Arrow: React.FC<{ page: CardPage; side: "left" | "right" }> = ({ page, sid
       >
         <path d={left ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
       </svg>
-      {/* Where it goes, on hover (mouse only). */}
-      <span
-        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${
-          left ? "left-full ml-3" : "right-full mr-3"
-        } whitespace-nowrap rounded-md bg-black/85 px-2.5 py-1 font-sans text-sm text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100`}
-      >
-        {page.name}
-      </span>
+      {tooltip && (
+        <span
+          className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${
+            left ? "left-full ml-3" : "right-full mr-3"
+          } whitespace-nowrap rounded-md bg-black/85 px-2.5 py-1 font-sans text-sm text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100`}
+        >
+          {page.name}
+        </span>
+      )}
     </Link>
   );
 };
@@ -73,23 +80,45 @@ const CardPageArrows: React.FC<Props> = ({ path, direction, reduced }) => {
   // turn hidden (and unclickable) once faded. Opening the site on a card
   // page, they are simply there.
   const delay = leaveSeconds(direction, reduced);
+  const fade: React.CSSProperties = {
+    opacity: visible ? 1 : 0,
+    visibility: visible ? "visible" : "hidden",
+    transition: visible
+      ? `opacity 0.25s ease-out ${delay}s, visibility 0s linear ${delay}s`
+      : "opacity 0.15s ease-in, visibility 0s linear 0.15s",
+  };
+
   return (
-    <div
-      // Its own layer over the page (z-30, under the navbar's z-50). As wide
-      // as the window, scrollbar or not, like the pages (see App.tsx), so the
-      // arrows sit in the same margins the pages leave for them.
-      className="fixed left-0 top-0 h-full w-screen z-30 pointer-events-none"
-      style={{
-        opacity: visible ? 1 : 0,
-        visibility: visible ? "visible" : "hidden",
-        transition: visible
-          ? `opacity 0.25s ease-out ${delay}s, visibility 0s linear ${delay}s`
-          : "opacity 0.15s ease-in, visibility 0s linear 0.15s",
-      }}
-    >
-      <Arrow page={neighbors.prev} side="left" />
-      <Arrow page={neighbors.next} side="right" />
-    </div>
+    <>
+      {/* Larger screens. Its own layer over the page (z-30, under the
+          navbar's z-50), as wide as the window, scrollbar or not, like the
+          pages (see App.tsx), so the arrows sit in the margins the pages
+          leave for them: 44px, centred 48px in from each side. */}
+      <div className="fixed left-0 top-0 h-full w-screen z-30 pointer-events-none phone:hidden" style={fade}>
+        <Arrow
+          page={neighbors.prev}
+          side="left"
+          tooltip
+          className="absolute left-[26px] top-1/2 -translate-y-1/2 size-11 backdrop-blur-sm"
+        />
+        <Arrow
+          page={neighbors.next}
+          side="right"
+          tooltip
+          className="absolute right-[26px] top-1/2 -translate-y-1/2 size-11 backdrop-blur-sm"
+        />
+      </div>
+
+      {/* Phones: a bar along the bottom (3rem tall; pages leave room for it),
+          dark and blurred like the navbar's strip at the top. */}
+      <div
+        className="hidden phone:flex fixed inset-x-0 bottom-0 z-30 h-12 items-center justify-between px-3 bg-black/60 backdrop-blur-md border-t border-white/10"
+        style={fade}
+      >
+        <Arrow page={neighbors.prev} side="left" className="size-[34px]" />
+        <Arrow page={neighbors.next} side="right" className="size-[34px]" />
+      </div>
+    </>
   );
 };
 
