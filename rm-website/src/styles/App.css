@@ -51,6 +51,13 @@
      page's own title would be hidden while the page is at the top. */
   --nav-cover-solid: 5.25rem;
   --nav-cover-end: 6.75rem;
+  /* How far Portfolio's carousel sits below the middle of the window.
+     Normally nothing: it is centred. Scrolled down to, at its largest, the
+     tops of the highest cards come within about 21vw of the middle, so on a
+     window short enough for those to run up under the nav cover it moves
+     down just enough to clear it, up to centring it in the part of the
+     window below the cover. */
+  --carousel-shift: clamp(0px, calc(var(--nav-cover-end) + 21vw - 50vh), calc(var(--nav-cover-end) / 2));
 }
 
 /* Phones: the bar is shorter and solid; pages start where they always did. */

@@ -35,11 +35,12 @@ const Arrow: React.FC<{
       aria-label={`${left ? "Previous" : "Next"}: ${page.name}`}
       className={`group pointer-events-auto flex items-center justify-center text-white/80 transition-colors duration-200 hover:text-indigo-300 ${className}`}
     >
-      {/* Just the chevron. On hover it grows exactly like a carousel card
-          (Card: scale-105 over 600ms, ease-in-out). */}
+      {/* Just the chevron. On hover it grows to 125% (on its own layer, so
+          it scales smoothly instead of being redrawn, and wobbling, at
+          every step), with the cards' timing: 600ms, ease-in-out. */}
       <svg
         viewBox="0 0 24 24"
-        className={`${iconClassName} drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] transition-transform duration-600 ease-in-out group-hover:scale-105`}
+        className={`${iconClassName} drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] will-change-transform transition-transform duration-600 ease-in-out group-hover:scale-125`}
         fill="none"
         stroke="currentColor"
         strokeWidth={1.5}

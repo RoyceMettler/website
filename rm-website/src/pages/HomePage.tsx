@@ -97,13 +97,11 @@ function DesktopHome({ relayout }: { relayout: boolean }) {
         <div
           className="w-full z-[5] absolute"
           style={{
-            // The first translate centres the carousel in the part of the
-            // window you can see it in: between the bottom of the nav cover
-            // (which hides the top strip) and the bottom of the window,
-            // rather than in the middle of the whole window. That matters on
-            // short windows, where it would otherwise lose much more at the
-            // top than at the bottom.
-            transform: `translateY(calc(var(--nav-cover-end) / 2)) scale(${carouselScale}) translateY(${showCarousel ? '0' : '-110vh'})`,
+            // Centred in the window, except on a window so short that the
+            // nearest cards' tops would run up under the nav cover (which
+            // hides the top strip): then the first translate moves it down
+            // just enough to clear it (--carousel-shift in App.css).
+            transform: `translateY(var(--carousel-shift)) scale(${carouselScale}) translateY(${showCarousel ? '0' : '-110vh'})`,
             opacity: showCarousel ? carouselOpacity : 0,
             transition: settled
               ? 'transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease-out'
