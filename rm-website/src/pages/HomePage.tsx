@@ -77,14 +77,17 @@ function DesktopHome({ relayout }: { relayout: boolean }) {
         <div
           // Not transition-all: visibility must flip at once, or the faded
           // hero keeps catching clicks for another second.
-          className={`transition-[opacity,scale] duration-1000 ease-out z-[10] absolute ${
+          // inset-0: its scale makes this the frame HeroSection's fixed
+          // layer is positioned in, so it has to cover the whole window. It
+          // takes no clicks itself (the card turns them back on for itself),
+          // so the carousel around the card stays usable.
+          className={`transition-[opacity,scale] duration-1000 ease-out z-[10] absolute inset-0 pointer-events-none ${
             // show hero if initial animation triggered OR user hasn't scrolled
             // far from the top (use pixel threshold)
             (showHero || scrollOpacity < 250) ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
           }`}
           style={{
             visibility: heroGone ? 'hidden' : 'visible',
-            pointerEvents: heroGone ? 'none' : 'auto',
             userSelect: heroGone ? 'none' : 'auto',
           }}
         >
@@ -94,7 +97,13 @@ function DesktopHome({ relayout }: { relayout: boolean }) {
         <div
           className="w-full z-[5] absolute"
           style={{
-            transform: `scale(${carouselScale}) translateY(${showCarousel ? '0' : '-110vh'})`,
+            // The first translate centres the carousel in the part of the
+            // window you can see it in: between the bottom of the nav cover
+            // (which hides the top strip) and the bottom of the window,
+            // rather than in the middle of the whole window. That matters on
+            // short windows, where it would otherwise lose much more at the
+            // top than at the bottom.
+            transform: `translateY(calc(var(--nav-cover-end) / 2)) scale(${carouselScale}) translateY(${showCarousel ? '0' : '-110vh'})`,
             opacity: showCarousel ? carouselOpacity : 0,
             transition: settled
               ? 'transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease-out'
@@ -106,7 +115,9 @@ function DesktopHome({ relayout }: { relayout: boolean }) {
           <CarouselSlot hintEnabled={heroGone} />
         </div>
 
-        <ScrollIndicator scrollPosition={scrollOpacity} instant={!settled} />
+        {/* Gone along with the hero: on a window too short to scroll 200px,
+            the bottom would otherwise still show it faintly. */}
+        <ScrollIndicator scrollPosition={heroGone ? 200 : scrollOpacity} instant={!settled} />
       </motion.div>
 
       <div className="h-[150vh]" />

@@ -40,7 +40,7 @@ const PhoneCard: React.FC<{ card: CardData; animateIn: boolean; imageWidth: numb
         className="absolute inset-0 h-full w-full object-cover"
       />
       <span className="absolute inset-0 bg-black/30" aria-hidden="true" />
-      <span className="absolute inset-0 flex items-center justify-center whitespace-pre-line p-4 text-center text-2xl font-bold leading-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.6)]">
+      <span className="absolute inset-0 flex items-center justify-center whitespace-pre-line p-4 text-center font-sans text-2xl font-bold leading-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.6)]">
         {card.label}
       </span>
     </span>

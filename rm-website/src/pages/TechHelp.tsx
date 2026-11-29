@@ -69,29 +69,29 @@ const TechHelp: React.FC = () => {
           </div>
 
           <motion.p custom={3} variants={textVariant}>
-            I started volunteering at the 
-            {' '}<a
+            In fall 2018 I started volunteering every Monday and Wednesday at the <a
               href="https://www.cityofcalabasas.com/government/community-services-parks-recreation/senior-center"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Calabasas Senior Center
-            </a>{' '} in fall of 2018 every Monday and Wednesday. The role began simply as 'helping senior citizens with their phones' but very quickly became the most fun, rewarding, and memorable experience I had in high school. I <span className="italic">loved</span> it. It quickly taught me how to break complex tech concepts into approachable steps that I could explain to an unfamiliar audience.
-         </motion.p>
+            >Calabasas Senior Center</a>. The job started as "helping seniors with their phones" and quickly became the most fun and memorable thing I did in high school. I <span className="italic">loved</span> it. It taught me how to break tech down into simple steps for people who had never seen it before.
+          </motion.p>
 
           <motion.p custom={4} variants={textVariant}>
-My main job was to sit down one-on-one with seniors and guide them through whatever hurdles they were facing with their technology. Most of the time, this involved setting up their email account or downloading an app, but occasionally things got pretty intense. One gentleman who was a realtor was wondering why no one could see his property listings. It turned out he hadn't actually listed them. Figuring that out within his highly technical realtor software that I had never seen before was quite a challenge. We solved his problem, and his listings miraculously started to get more attention. What surprised me most about being a tech helper wasn't just the variety of problems but the patience and empathy the role demanded. For instance, the aforementioned realtor came in pretty upset and aggravated. But, once we figured it out, his entire demeanor changed; he was very grateful and even hugged me.</motion.p>
+            Most of my time was spent one-on-one with seniors, working through whatever problem they had with their technology. Usually that meant setting up an email account or downloading an app, but sometimes it got intense. One man, a realtor, couldn't figure out why nobody was seeing his property listings. It turned out he had never actually posted them. Working that out in specialized realtor software I'd never seen was a real challenge, but we got it done, and his listings started getting attention. What surprised me most was how much patience and empathy the job took. He came in upset and frustrated, but once we fixed it his whole mood changed. He was very grateful and even gave me a hug.
+          </motion.p>
 
           <motion.p custom={5} variants={textVariant}>
-Many times the seniors would stay and chat after I finished my shift. The sentiments within their stores about how foreign a concept the iPhone seemed to them deeply affected me. It formed a feedback loop where I would learn with each new senior how to better connect with them and help them. As my actual tech help skills improved, the challenges became more about diffusing stress, validating their frustrations, and making them feel supported. I treasured the moments their eyes lit up after they finally got it.
-</motion.p>
+            Seniors often stayed to chat after my shift. Their stories about how foreign the iPhone felt to them really stuck with me. Every new person taught me something about how to connect with and help the next one. As my tech skills improved, the job became more about easing stress, taking their frustration seriously, and making them feel supported. I loved the moment their eyes lit up when it finally clicked.
+          </motion.p>
 
           <motion.p custom={6} variants={textVariant}>
-Outside of tech, I also helped out at the front desk, checking in visitors, answering the phone, and occasionally running errands. It was through these activities that I got to know the staff and community more closely, allowing me to appreciate how much work goes into creating a warm and welcoming environment for senior citizens.</motion.p>
+            Outside of tech help, I worked the front desk: checking in visitors, answering phones, and sometimes running errands. That's how I got to know the staff and the community, and how I saw how much work goes into making a senior center feel warm and welcoming.
+          </motion.p>
 
           <motion.p custom={7} variants={textVariant}>
-Being a tech helper turned me into an even more compassionate and well-rounded person. It taught me how to communicate clearly, how to remain calm, and how to build trust with people who are initially skeptical or overwhelmed. Those are lessons I carried with me into my work at Vitu and that I will continue to use throughout my future endeavors. It also gave me a very deep appreciation for technology's role in bringing people closer together and for the patience and empathy needed to help others bridge that gap.</motion.p>
+            Being a tech helper made me a more patient and compassionate person. It taught me to communicate clearly, stay calm, and build trust with people who are skeptical or overwhelmed at first. I used those lessons at Vitu and still use them at Surge. It also gave me a real appreciation for how technology can bring people closer together, and for the patience it takes to help someone across that gap.
+          </motion.p>
         </motion.div>
       </div>
     </div>

@@ -69,46 +69,39 @@ const AIResearch: React.FC = () => {
           </div>
 
           <motion.p custom={3} variants={textVariant}>
-            I first met 
-            {' '}
-            <a
+            I met <a
               href="https://www.linkedin.com/in/kristianhammond/"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Professor Kristian Hammond
-            </a>{' '}
-when I enrolled in {' '}
-            <a
+            >Professor Kristian Hammond</a> when I took <a
               href="https://www.mccormick.northwestern.edu/computer-science/academics/courses/descriptions/338-1.html"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              CS 338: Practicum in Intelligent Information Systems
-            </a>{' '}at Northwestern. The goal of this class was simple: make something cool with an LLM. Prof. Hammond's teaching left a huge impression on me, not just in terms of technical depth but how he fundamentally thought about artificial intelligence. He framed it as a tool that can be incredibly powerful but must be used responsibly. During the class, he invited me to join his research group, the
-            {' '}
-            <a
+            >CS 338: Practicum in Intelligent Information Systems</a> at Northwestern. The assignment was simple: make something cool with an LLM. Prof. Hammond's teaching stuck with me, both for its technical depth and for how he thought about AI, as a powerful tool that has to be used responsibly. During the class he invited me to join his research group, the <a
               href="https://c3lab.northwestern.edu/"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Cognition, Creativity, and Communication (C3) Lab
-            </a>.          </motion.p>
+            >Cognition, Creativity, and Communication (C3) Lab</a>.
+          </motion.p>
 
           <motion.p custom={4} variants={textVariant}>
-At the C3 Lab I worked on Satyrn, a proprietary model created at Northwestern to generate textural reports about specific entities within massive datasets using large language models. The goal was to produce grounded, verifiable, professional-quality LLM outputs rather than hallucination-prone responses that unfortunately plague many common LLMs. My contributions specifically centered on improving the syntax, readability, and consistency of Satyrn's generated reports to ensure they were as clear and professional as possible. I also expanded Satyrn's capabilities by developing several new types of reports such as time-series analysis, comparison of a specific entity to the benchmark, and ranking top entities across datasets.</motion.p>
+            At the C3 Lab I worked on Satyrn, a system built at Northwestern that uses large language models to write reports about specific entities in large datasets. The goal was output that is grounded and verifiable, instead of the hallucinations so many LLMs are prone to. I worked on making Satyrn's reports clearer, easier to read, and more consistent. I also added new kinds of reports: time-series analysis, comparing an entity to a benchmark, and ranking the top entities in a dataset.
+          </motion.p>
 
           <motion.p custom={5} variants={textVariant}>
-Beyond refining the language pipeline, I had the privilege of integrating the IMDB dataset into Satyrn's ever-expanding pool of knowledge. I did so via the IMDB API, which allowed Satyrn to access and analyze actors, directors, and films in the same fashion it would handle more important data such as financial or healthcare. This process gave me invaluable insight into scaling data ingestion pipelines and structuring LLM interactions so that they can adapt to new domains without compromising their core reliability.</motion.p>
+            I also brought the IMDb dataset into Satyrn through the IMDb API, so it could analyze actors, directors, and films the same way it handled higher-stakes data like finance or healthcare. That taught me a lot about scaling data ingestion, and about structuring LLM interactions so they can take on a new domain without becoming less reliable.
+          </motion.p>
 
           <motion.p custom={6} variants={textVariant}>
-The C3 lab hosted twice weekly conversations where we would explore the latest developments in AI technology. I really enjoyed these sessions (my favorite was when OpenAI Sora released) as we really dove deep into the ethical stakes of generative AI, its societal impact, and how to deploy it responsibly in our future work endeavors. These discussions deepened my appreciation not only for the technical challenges of AI Engineering but also for the broader responsibility of designing AI systems that people can trust.</motion.p>
+            The lab met twice a week to talk about new developments in AI. I loved these sessions (my favorite was the week OpenAI released Sora). We spent a lot of time on the ethics of generative AI, its effect on society, and how to deploy it responsibly. Beyond the technical problems, they made me think harder about what it takes to build AI systems that people can trust.
+          </motion.p>
 
           <motion.p custom={7} variants={textVariant}>
-Just as meaningful as this technical work was the opportunity the C3 lab gave me to collaborate closely with graduate student researchers and Professor Hammond himself. He became an invaluable mentor who I turned to for guidance on research, careers, and even life at Northwestern. Working alongside him and the graduate staff like Marko Sterbentz and Cameron Barrie was a phenomenal experience that I am eternally grateful for. These mentorships changed the way I approach AI, which is a perspective I will carry with me into my future.</motion.p>
+            Just as important was working closely with the graduate researchers and with Professor Hammond himself. He became a mentor I went to for advice on research, careers, and life at Northwestern. Working with him and grad students like Marko Sterbentz and Cameron Barrie changed how I approach AI, and I'm very grateful for it.
+          </motion.p>
         </motion.div>
       </div>
     </div>

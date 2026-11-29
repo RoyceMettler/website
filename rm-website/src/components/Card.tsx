@@ -118,7 +118,7 @@ const Card: React.FC<CardProps> = ({
         }}
       />
       <div
-  className="absolute inset-0 flex items-center justify-center text-white font-bold pointer-events-none p-4"
+  className="absolute inset-0 flex items-center justify-center font-sans text-white font-bold pointer-events-none p-4"
   style={{ fontSize, textShadow }}
 >
   <p className="text-center whitespace-pre-line leading-tight">

@@ -214,7 +214,7 @@ const DragCursor: React.FC<Props> = ({ targetRef, tiltDeg, enabled }) => {
                 ? { duration: 0.15 }
                 : { type: "spring", stiffness: 500, damping: 30 }
             }
-            className="flex items-center justify-center rounded-full border border-white/20 bg-neutral-400/30 text-center text-sm font-semibold leading-tight text-white shadow-lg backdrop-blur-md"
+            className="flex items-center justify-center rounded-full border border-white/20 bg-neutral-400/30 text-center font-sans text-sm font-semibold leading-tight text-white shadow-lg backdrop-blur-md"
             style={{
               width: SIZE,
               height: SIZE,

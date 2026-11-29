@@ -76,43 +76,45 @@ const Vitu: React.FC = () => {
           </div>
 
           <motion.p custom={3} variants={textVariant}>
-            I first joined{" "}
-            <a
+            I joined <a
               href="https://www.vitu.com/"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Vitu
-            </a>{" "}
-            in Summer 2023 as what was initially just a software engineering intern. They wanted to experiment with replacing their forms engine (software that tells you what forms you need when buying a car in one state and registering it in another) with a chatbot. Therefore, the internship quickly became AI-focused as I spearheaded the development of what I now know to be an agent but at the time was just a chatbot I called VituFormBot.
+            >Vitu</a> in summer 2023 as a software engineering intern. They wanted to try replacing their forms engine with a chatbot. (The forms engine is software that tells you which forms you need when you buy a car in one state and register it in another.) The internship turned into an AI project almost right away. I led development of a bot I called VituFormBot, which today I'd call an agent.
           </motion.p>
 
           <motion.p custom={4} variants={textVariant}>
-            This was my first real exposure to large language models (LLMs) and especially programming with one, and I developed the entire agent full-stack. I quickly came to understand that outright replacing the forms engine with a chatbot that has all the logic loaded into its context window wasn't going to work. On the one hand, the context window at the time was only 4k tokens, and on the other, the model would very often hallucinate incorrect forms. Then, OpenAI function calling was released, a tool that allowed GPT-4 to answer in the form of a json object that could be used as an API request. At the time, the forms engine didn't have an API because it was standalone software. Therefore, I had to build an API for the forms engine using its CURL output and hook the chatbot up to it.
+            It was my first time programming with a large language model, and I built the whole thing, front to back. I learned fast that loading all of the forms logic into the model's context window wasn't going to work. The context window was only 4k tokens back then, and the model often hallucinated forms that didn't apply. Then OpenAI released function calling, which let GPT-4 answer with a JSON object that could be sent as an API request. The forms engine was standalone software with no API, so I built one on top of its cURL output and connected the bot to it.
           </motion.p>
 
           <motion.p custom={5} variants={textVariant}>
-            I didn't know frontend at the time and scraped together a very rudimentary web app to talk to the bot that used jQuery through AJAX to send and receive messages to and from a Python server. Soon, they assigned me a team of testers that, bless their souls, sat there for hours asking the bot all kinds of questions to ensure it was accurate. Working with this team, I was really able to hone my teamwork and communication skills, as it was often a case of them sitting with me as I made changes to the code or internal prompts in real time.</motion.p>
+            I didn't know frontend yet, so I put together a basic web app that used jQuery and AJAX to pass messages to and from a Python server. Vitu then gave me a team of testers who, bless them, spent hours asking the bot every question they could think of to check its answers. They often sat with me while I changed the code or the prompts live, which taught me a lot about working closely with a team and communicating clearly.
+          </motion.p>
 
           <motion.p custom={6} variants={textVariant}>
-            At the end of the internship, I presented the bot and demonstrated its capabilities to the c-suite and other board members. The board was impressed enough to make me an immediate offer where I would continue working on the bot part-time throughout my junior year at Northwestern. This was where I learned how to containerize the bot with Docker and deploy it with Kubernetes, which was a much-needed upgrade from just hosting it on a Python server. Working while at school, I also learned how to be effective while working remotely.</motion.p>
+            At the end of the internship I demoed the bot to the C-suite and board members. They offered me a part-time role on the spot so I could keep working on the bot during my junior year at Northwestern. During that time I containerized it with Docker and deployed it on Kubernetes, a big step up from running it on a single Python server. Doing this alongside school also taught me how to work well remotely.
+          </motion.p>
 
           <motion.p custom={7} variants={textVariant}>
-            I ultimately handed the keys to the bot over to a different intern because the executives came to me with a new problem: customer churn was particularly high at the time. They wondered if I could figure out a way to answer this question of churn using AI. This was a very exciting opportunity because while I had done many small-scale machine learning projects at Northwestern, I hadn't yet explored machine learning at scale in real production.</motion.p>
+            Eventually I handed the bot to another intern, because the executives had a new problem for me: customer churn was unusually high, and they wanted to know if AI could explain it. I was excited. I'd done plenty of small machine learning projects at Northwestern but had never built one at production scale.
+          </motion.p>
 
           <motion.p custom={8} variants={textVariant}>
-            I was given access to a large set of disorganized internal data related to customer churn. That gave me the idea to train a neural network on this data that predicts whether or not a given customer will churn. I first needed to perform extensive data preprocessing using techniques like one-hot encoding, feature scaling, and feature engineering (for instance the time each customer spent in each customer lifecycle stage). Once the data was processed, I was faced with the new problem of there not being enough of it, meaning I had to augment the data using SMOTE and custom noise injection. This was very successful and is a technique I'm excited to use in my future endeavors. </motion.p>
+            I got access to a large, messy set of internal data related to churn and decided to train a neural network that predicts whether a given customer will churn. The data needed a lot of preprocessing first: one-hot encoding, feature scaling, and feature engineering, such as how long each customer spent in each lifecycle stage. After that, the problem was that there wasn't enough of it, so I augmented it with SMOTE and custom noise injection. That worked well, and it's a technique I'd happily use again.
+          </motion.p>
 
           <motion.p custom={9} variants={textVariant}>
-            I coded the neural network in PyTorch using binary cross-entropy loss and Adam as an optimizer, leading to 92% accuracy. That was really rewarding, but just telling whether a given customer will churn wasn't good enough; I wanted to understand why they were churning. I proceeded to use a technique called SHAP that explains the predictions of machine learning models. Then I could generate heatmaps of features with the hotter parts of the grid indicating which features led a given customer to churn or not. I also aggregated this SHAP data to get a big picture understanding of which features led to churn. This gave the higher-ups actionable insights into improving Vitu's customer pipeline.</motion.p>
+            I wrote the network in PyTorch with binary cross-entropy loss and the Adam optimizer, and it reached 92% accuracy. Knowing who would churn wasn't enough, though. I wanted to know why. I used SHAP, a method for explaining a model's predictions, to make heatmaps showing which features pushed each customer toward churning or staying. Aggregating the SHAP values across all customers showed which features drove churn overall, which gave leadership concrete ways to improve Vitu's customer pipeline.
+          </motion.p>
 
           <motion.p custom={10} variants={textVariant}>
-            Beyond the technical work, what defined my experience at Vitu was the teamwork. I collaborated with testers, managers, and executives in a cycle of constant feedback, and I quickly learned that clear communication mattered even more than code quality. Whether it was sitting side-by-side with testers or translating the logic of the churn model into actionable insights for non-technical stakeholders, I found myself growing into the role of a bridge between engineering and business.
- </motion.p>
+            The people mattered as much as the technical work. I worked with testers, managers, and executives in a constant feedback loop, and I learned that clear communication mattered more than code quality. Whether I was sitting next to testers or explaining the churn model to non-technical stakeholders, I ended up as a bridge between engineering and the business.
+          </motion.p>
 
           <motion.p custom={11} variants={textVariant}>
-            My work at Vitu ended not because I wanted it to, but because I left the US to study abroad in South Korea. I could not work remotely overseas due to business laws so I had to formally step away from the role. However, I am eternally grateful for the opportunities Vitu gave me to grow as both an engineer and a collaborator, and I am excited to carry these skills and lessons with me into my future projects.</motion.p>
+            I left Vitu because I was going to study abroad in South Korea, and business rules meant I couldn't keep working for them from overseas. I'm grateful for how much they let me grow as an engineer and a collaborator, and a lot of what I learned there carries straight into my work at Surge.
+          </motion.p>
         </motion.div>
       </div>
     </div>

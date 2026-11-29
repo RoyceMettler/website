@@ -69,53 +69,44 @@ const District65: React.FC = () => {
           </div>
 
           <motion.p custom={3} variants={textVariant}>
-            In the winter quarter of my junior year, I began teaching Python to 5th graders through  
-            {' '}<a
+            In the winter quarter of my junior year I started teaching Python to 5th graders through <a
               href="https://www.district65.net/"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Evanston/Skokie School District 65
-            {' '}</a>,  an experience which would soon grow to be my absolute favorite extracurricular at Northwestern. The first half of the program was{' '}<a
+            >Evanston/Skokie School District 65</a>, and it quickly became my favorite thing I did at Northwestern. The first half of the program was <a
               href="https://tunepad.com/"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              TunePad
-            </a>,  a web app developed by Northwestern that allows students to compose music using code, and the second half was SportSense, a series of lessons where students made wearable technology for sports and general health. Over the two years I taught, I had six classes and a total of over 150 students
-         </motion.p>
+            >TunePad</a>, a web app built at Northwestern that lets students compose music with code. The second half was SportSense, a set of lessons where students built wearable tech for sports and health. Over two years I taught six classes and more than 150 students.
+          </motion.p>
 
           <motion.p custom={4} variants={textVariant}>
-          With TunePad, I had to guide the students through foundational coding skills like loops, functions, and if statements. Simultaneously, I tapped into my musical background to introduce core music theory and composition concepts. This was the key challenge: I had to make both sides approachable for ten-year-olds while also holding their attention, which I soon discovered is a whole science in and of itself.</motion.p>
+            With TunePad I taught basic coding concepts like loops, functions, and if statements, and drew on my music background to teach music theory and composition at the same time. The hard part was making both approachable for ten-year-olds while keeping their attention, which turns out to be a whole science of its own.
+          </motion.p>
         <motion.p custom={5} variants={textVariant}>
-          Making music in TunePad with Python was really fun for the students. A lot of them wanted to recreate popular songs, some of which turned out incredibly well, such as one student's cover of Runaway by Kanye. Others wanted to create soundscapes of their favorite activities; one student composed one about playing sports and cleverly used the bass drum's sound as a bouncing basketball. Another student made a soundscape about walking through the forest, and when I listened to it I got chills because it sounded so realistic. I was incredibly appreciative to have played a part in these students' creative journey and introduction to programming.
-        </motion.p>
+            The students had a great time making music in Python. A lot of them recreated popular songs, and some came out really well, like one student's cover of Kanye's "Runaway." Others made soundscapes of things they liked to do. One student wrote a sports piece that used the bass drum as a bouncing basketball. Another made a walk through the forest that sounded so real it gave me chills. I felt lucky to be part of their first steps in programming.
+          </motion.p>
         <motion.p custom={6} variants={textVariant}>
-          Teaching SportSense was just as fun and engaging, if not more so. We started with the basics of sensors, first having the students use their own bodies as "jump counters" then experimenting with the {' '}<a
+            SportSense was just as fun, maybe more. We started with the basics of sensors. First the students acted as human "jump counters," then they experimented with the <a
               href="https://apps.apple.com/us/app/play-impossible-gameball/id1124166804"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              Play Impossible Gameball
-            </a>{' '} to track spin, airtime, and catch force. The Play Impossible Gameball was a favorite because its feedback was immediate and competitive: shaking the ball as fast as possible, racing to beat classmates, and analyzing the data behind the race.
-        </motion.p>
+            >Play Impossible Gameball</a>, which tracks spin, airtime, and catch force. The Gameball was a hit because the feedback was instant and competitive. Kids shook it as fast as they could, raced to beat their classmates, and then looked at the data behind the race.
+          </motion.p>
         <motion.p custom={7} variants={textVariant}>
-          We later moved to wearables like the {' '}<a
+            Later we moved on to wearables like the <a
               href="https://makecode.microbit.org/"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              BBC micro:bit
-            </a>{' '}  where the students could code programs to log movement data or count their steps. This was the introduction of a 'wearable' and was also very popular with the students since it attached directly to their bodies. By the end of the unit, small groups of students were designing their own custom games and experiments using the Play Impossible Gameball and the micro:bit. Watching them go from "what is a sensor?" to confidently coding and running their own data-driven investigations was one of the most rewarding teaching experiences I've had. My students were discovering their own abilities to make things that mattered to them.
-
-        </motion.p>
+            >BBC micro:bit</a>, which students programmed to log movement or count steps. Because it attached right to their bodies, it was another favorite. By the end of the unit, small groups were designing their own games and experiments with the Gameball and the micro:bit. Watching them go from "what is a sensor?" to writing code and running their own experiments was one of the best teaching experiences I've had. They were finding out they could make things that mattered to them.
+          </motion.p>
         <motion.p custom={8} variants={textVariant}>
-          I know it sounds pretty cliché, but teaching in District 65 taught me just as much as I taught my students. I learned how to hold a classroom's attention, how to explain complex programming concepts to an unfamiliar young audience, and how to foster an accepting and friendly classroom culture. I also saw firsthand how introducing kids to programming as a creative tool instead of as something intimidating can be incredibly powerful. I had one specific student who told me at the end of the year that he wanted to continue learning Python and that he had bought some books about it and hired a tutor. It was truly amazing and touching to be a part of his and so many others' introductions to the amazing field of computer programming.
-        </motion.p>
+            It's a cliché, but I learned as much from teaching in District 65 as my students did. I learned how to hold a room's attention, how to explain programming to kids who had never seen it, and how to build a friendly classroom where everyone felt welcome. I also saw how much it helps to introduce programming as a creative tool instead of something intimidating. At the end of the year, one student told me he wanted to keep learning Python, and that he'd bought books about it and gotten a tutor. Being part of his start, and so many others', meant a lot to me.
+          </motion.p>
         
         </motion.div>
 

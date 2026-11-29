@@ -14,25 +14,25 @@ export type CardData = {
 
 export const cards: CardData[] = [
   { label: "A Game Called Multimania",         image: "/assets/hero/multimania.png",      link: "/multimania"       },
-  { label: "YouTube\nChannel about\nNorthwestern",       image: "/assets/hero/youtube.png",    link: "https://www.youtube.com/@roycemettlernu", external: true  },
+  { label: "YouTube\nChannel about\nNorthwestern",       image: "/assets/hero/youtube.png",    link: "https://www.youtube.com/@roycemettler", external: true  },
   { label: "Do Police Complaints Work",   image: "/assets/hero/police-complaints.jpg", link: "/police-complaints", sizes: [1280] },
   { label: "AI Agent for DIY Projects",      image: "/assets/hero/crafty.jpg",      link: "/crafty", sizes: [1280, 2560] },
   { label: "Teaching Python\n at Elementary Schools",      image: "/assets/hero/teaching.jpg",   link: "/district-65"    },
   { label: "Research in Reducing Hallucinations",   image: "/assets/hero/mudd.jpg", link: "/ai-research", sizes: [1280] },
   { label: "AI Engineer\nat Vitu" ,image: "/assets/hero/aiengineer.jpg",link: "/ai-engineer-at-vitu", sizes: [1280, 2560] },
+  { label: "Product Operations\nat Surge AI", image: "/assets/hero/surge.jpg", link: "/product-ops-at-surge" },
   { label: "Tech Help for Seniors",        image: "/assets/hero/seniorcenter.jpg",     link: "/tech-help"      },
-  { label: "First Attempts at Making Music",         image: "/assets/hero/music.jpg",      link: "/music", sizes: [1280] },
-  { label: "Blog\n(Coming Soon)",          image: "/assets/hero/travel.jpg",       link: "/blog", sizes: [1280] },
+  { label: "Get in Touch",                 image: "/assets/hero/contact.jpg",          link: "/contact"        },
+  { label: "Travel Blog\n(Coming Soon)",   image: "/assets/hero/travel.jpg",       link: "/travel", sizes: [1280] },
   { label: "Model UN",      image: "/assets/hero/mun.jpg",        link: "/model-un", sizes: [1280, 2560] },
-  { label: "A Game Called Unipsycho",         image: "/assets/hero/unipsycho.png",      link: "/unipsycho"       },
   { label: "A Game Called Squingo",         image: "/assets/hero/squingo.png",      link: "/squingo", sizes: [1280] },
 ];
 
-// The order the carousel presents the cards in: it opens on "AI Engineer at
-// Vitu" in the middle, and as it turns the earlier entries come round next
-// (Research, Teaching, ...), ending with "Tech Help for Seniors". The phone
-// list shows them top to bottom in that same order.
-const FIRST_SHOWN = "/ai-engineer-at-vitu";
+// The order the carousel presents the cards in: it opens on "Product
+// Operations at Surge AI" in the middle, and as it turns the earlier entries
+// come round next (Vitu, Research, Teaching, ...), ending with "Tech Help for
+// Seniors". The phone list shows them top to bottom in that same order.
+const FIRST_SHOWN = "/product-ops-at-surge";
 const firstShown = Math.max(0, cards.findIndex((card) => card.link === FIRST_SHOWN));
 export const cardsInViewingOrder: CardData[] = [
   ...cards.slice(0, firstShown + 1).reverse(),

@@ -69,24 +69,28 @@ const ModelUN: React.FC = () => {
           </div>
 
           <motion.p custom={3} variants={textVariant}>
-           I first got involved with Model United Nations back in high school, when I signed up to be a delegate without really knowing what to expect. Very quickly I discovered that I thrived in crisis committees, which are the smaller, more improvisational side of MUN where events unfold in real time and delegates have to respond to ever-changing scenarios. I loved the pressure of thinking on my feet, building alliances on the fly, and weaving together historical knowledge with creative strategy. Whereas General Assembly sessions often revolved around long debates and formal resolutions, crisis felt alive, dynamic, and almost theatrical. It was where I could test my instincts as both a leader and a collaborator.
-         </motion.p>
+            I got into Model United Nations in high school, when I signed up as a delegate without really knowing what I was getting into. I quickly found that I did best in crisis committees, the smaller, more improvised side of MUN, where events play out in real time and delegates have to react as the situation changes. I loved thinking on my feet, forming alliances on the fly, and mixing historical knowledge with creative strategy. General Assembly sessions mostly meant long debates and formal resolutions. Crisis felt alive and a little theatrical, and it was where I tested my instincts as a leader and a teammate.
+          </motion.p>
 
           <motion.p custom={4} variants={textVariant}>
-Over the years I competed at a number of conferences, including Gaucho MUN, Stanford MUN, and Geo MUN. These conferences gave me the chance not only to test myself against peers from across the country, but also to deepen my ability to analyze problems from multiple perspectives. Winning awards was validating, of course, but what really stuck with me was how much I learned from my fellow delegates — watching them invent new solutions, adapt under pressure, and sometimes completely upend the direction of a committee with one bold move.</motion.p>
+            Over the years I competed at a number of conferences, including Gaucho MUN, Stanford MUN, and Geo MUN, against students from all over the country. They pushed me to look at problems from more than one angle. Winning awards felt good, but what stayed with me was how much I learned from other delegates: watching them come up with new solutions, adapt under pressure, and sometimes flip an entire committee with one bold move.
+          </motion.p>
 
           <motion.p custom={5} variants={textVariant}>
-When I entered college, my relationship with MUN shifted. Instead of being a competitor, I became part of the team that hosted a conference. At Northwestern’s Model UN, I took on a variety of roles: first as a crisis staffer, then as vice chair, and eventually as chair. This was a very different challenge. As a delegate, the focus had been on my individual performance, but as part of the host team, success meant creating the conditions for other delegates to shine. I learned how to balance structure and flexibility in a committee, keeping discussions on track while leaving enough room for creativity and chaos to flourish.
-</motion.p>
+            In college my role changed. Instead of competing, I helped host a conference. At Northwestern's Model UN I worked as a crisis staffer, then a vice chair, and eventually a chair. As a delegate, success had meant my own performance. On the host side, it meant setting things up so other delegates could do well. I learned to keep a committee on track while leaving room for creativity and a bit of chaos.
+          </motion.p>
 
           <motion.p custom={6} variants={textVariant}>
-As a chair I had to design and run crisis committees. Unlike large General Assembly bodies, our committees were deliberately small and unconventional, ranging from a Facebook board of directors to Caesar crossing the Rubicon to, most recently, the Theranos board of directors. Each one required not only research and preparation but also the ability to improvise and adapt on the fly as delegates took the story in unexpected directions. It felt like a mix of writing, directing, and live problem-solving, all wrapped in one.</motion.p>
+            As chair I designed and ran crisis committees. They were small and unusual on purpose, ranging from Facebook's board of directors to Caesar crossing the Rubicon to, most recently, the Theranos board. Each one took research and preparation, plus the ability to improvise when delegates took the story somewhere I didn't expect. It was part writing, part directing, and part live problem-solving.
+          </motion.p>
 
           <motion.p custom={7} variants={textVariant}>
-What Model UN gave me most, though, wasn’t the awards or the résumé lines — it was a deeper appreciation for global politics, institutions, and the people who navigate them. I came to see how decisions at every level, from corporate boardrooms to historical turning points, are shaped by power, personality, and persuasion. MUN also sparked a curiosity about the world that dovetailed with my love of travel. Researching countries, leaders, and moments in history gave me a foundation that made exploring the real world even richer.</motion.p>
+            More than any award or résumé line, Model UN gave me a deeper appreciation for global politics, institutions, and the people who run them. I saw how decisions at every level, from corporate boardrooms to turning points in history, come down to power, personality, and persuasion. It also made me curious about the world in a way that fed my love of travel. Researching countries, leaders, and history made seeing those places in person even better.
+          </motion.p>
 
 <motion.p custom={8} variants={textVariant}>
-Ultimately, my time in Model UN taught me how to think on my feet, how to manage groups of people with competing interests, and how to keep my cool in unpredictable situations. Just as importantly, it taught me that politics — whether real or simulated — is always about people, and that understanding their motivations is the first step toward building solutions.</motion.p>
+            Model UN taught me to think on my feet, manage groups with competing interests, and stay calm when things get unpredictable. It also taught me that politics, real or simulated, is always about people, and that understanding what they want is the first step to solving anything.
+          </motion.p>
         </motion.div>
       </div>
     </div>

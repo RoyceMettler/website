@@ -69,44 +69,34 @@ const Crafty: React.FC = () => {
           </div>
 
       <motion.p custom={3} variants={textVariant}>
-        I built Crafty as a project for <a
+            I built Crafty for <a
               href="https://www.mccormick.northwestern.edu/computer-science/academics/courses/descriptions/338-1.html"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >CS 338: Practicum in Intelligent Information Systems</a> at Northwestern. The goal of this class was to make something cool using the OpenAI API which in fall 2023 was the cool new toy. My goal was to create a light and conversational chatbot that helps with the planning and troubleshooting of small DIY projects. I'd always been interested in home improvement and woodworking, but I found that a lot of the online resources were either too technical or too generic. I wanted to build something that could provide personalized advice and guidance based on the user's specific project and skill level.
-      </motion.p>
+            >CS 338: Practicum in Intelligent Information Systems</a> at Northwestern. The assignment was to make something cool with the OpenAI API, which in fall 2023 was the hot new thing. I wanted a light, conversational chatbot that helps people plan and troubleshoot small DIY projects. I've always liked home improvement and woodworking, but most of the online resources I found were either too technical or too generic. I wanted something that gave advice fitted to your project and your skill level.
+          </motion.p>
 
       <motion.p custom={4} variants={textVariant}>
-        Under the hood, I built Crafty as a Flask app in Python. It uses custom context tracking to
-        maintain conversation flow, taps into the Home Depot API for real-world materials, and
-        includes scraping utilities for tutorials and blueprints. On the front end, I designed a
-        responsive chat UI with small touches—like animated robot icons and tilt effects—to make it
-        feel more alive and engaging.
-      </motion.p>
+            Crafty is a Flask app written in Python. It tracks context to keep a conversation together, pulls real materials from the Home Depot API, and has scraping utilities for tutorials and blueprints. The front end is a responsive chat UI with a few small touches, like animated robot icons and tilt effects, to give it some personality.
+          </motion.p>
 
       <motion.p custom={5} variants={textVariant}>
-        Building Crafty taught me a lot about balancing flexibility and domain limits, managing
-        context drift in conversations, and handling the messy realities of external APIs and web
-        scraping. It was as much a UX project as it was a technical one: small design choices made
-        a huge difference in how “chatty” and useful the assistant felt.
-      </motion.p>
+            Building Crafty taught me how to balance flexibility against staying on topic, how to keep a conversation from drifting, and how to deal with unreliable external APIs and web scraping. It was as much a UX project as a technical one. Small design choices made a big difference in how chatty and useful it felt.
+          </motion.p>
 
       <motion.p custom={6} variants={textVariant}>
-        In the end, Crafty became a fun and functional companion for makers. If I revisit it in the
-        future, I’d love to expand integrations to more vendor APIs, add richer media responses
-        like diagrams or sketches, and improve its natural language capabilities so it can handle
-        even more nuanced DIY workflows.
-      </motion.p>
+            Crafty ended up being a fun and useful helper for makers. If I come back to it, I'd like to add more vendor APIs, richer responses like diagrams or sketches, and better language handling for more complicated projects.
+          </motion.p>
 
       <motion.p custom={6} variants={textVariant}>
-        Here's a link to the <a
+            Here's the <a
               href="https://github.com/RoyceMettler/Crafty"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >repo for Crafty.</a>
-      </motion.p>
+            >repo for Crafty</a>.
+          </motion.p>
     </motion.div>
   </div>
 </div>
