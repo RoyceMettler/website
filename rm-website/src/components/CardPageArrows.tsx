@@ -29,38 +29,26 @@ const Arrow: React.FC<{
   tooltip?: boolean;
 }> = ({ page, side, className, iconClassName, tooltip = false }) => {
   const left = side === "left";
-  const chevron = (className: string) => (
-    <svg
-      viewBox="0 0 24 24"
-      className={`absolute inset-0 size-full ${className}`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d={left ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
-    </svg>
-  );
   return (
     <Link
       to={page.link}
       aria-label={`${left ? "Previous" : "Next"}: ${page.name}`}
-      className={`group pointer-events-auto flex items-center justify-center ${className}`}
+      className={`group pointer-events-auto flex items-center justify-center text-white/80 transition-colors duration-200 hover:text-indigo-300 ${className}`}
     >
-      {/* Just the chevron. On hover it grows to 125% with the cards' timing
-          (600ms, ease-in-out) and turns indigo. Smoothly, like the cards:
-          it is drawn once, on a layer of its own, and only that layer is
-          scaled. The colour change is a second, indigo chevron fading in
-          on top, because animating the colour itself redrew the chevron on
-          every frame of the grow, which made it look choppy. */}
-      <span
-        className={`relative block ${iconClassName} [will-change:transform] [transition:transform_600ms_cubic-bezier(0.4,0,0.2,1)] group-hover:[transform:scale(1.25)]`}
+      {/* Just the chevron, turning indigo on hover. (It doesn't grow: in
+          Firefox the scaling looked choppy however it was done.) */}
+      <svg
+        viewBox="0 0 24 24"
+        className={iconClassName}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
       >
-        {chevron("text-white/80")}
-        {chevron("text-indigo-300 opacity-0 transition-opacity duration-200 group-hover:opacity-100")}
-      </span>
+        <path d={left ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
+      </svg>
       {tooltip && (
         <span
           className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${
