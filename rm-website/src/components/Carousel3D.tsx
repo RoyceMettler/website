@@ -13,16 +13,20 @@ import Card from "./Card";
 import DragCursor from "./DragCursor";
 import { cards, cardImage, cardImageWidth } from "./CardList";
 import { useCardHover } from "../hooks/useCardHover";
+import {
+  BASE_RADIUS,
+  BASE_VIEWPORT_WIDTH,
+  BASE_CONTAINER_HEIGHT,
+  TILT_DEG,
+  CAMERA_Z,
+  CAMERA_FOV,
+} from "./carouselGeometry";
 
-const BASE_RADIUS = 100;
-const BASE_VIEWPORT_WIDTH = 1920;
-const BASE_CONTAINER_HEIGHT = 900;
 const AUTO_ROTATION_SPEED = 0.003;
 const VELOCITY_DAMPING = 0.05;
 /** Share of the remaining distance the ring covers per (60fps) frame. */
 const OFFSET_EASE = 0.03;
 const DRAG_SPEED = 0.02;
-const TILT_DEG = -5;
 /** Same as Card's CLICK_TOLERANCE: more mouse movement than this is a drag. */
 const DRAG_TOLERANCE = 5;
 
@@ -264,7 +268,7 @@ const Carousel3D: React.FC<Carousel3DProps> = ({ hintEnabled = true, active = tr
       )}
       <Canvas
         dpr={window.devicePixelRatio}
-        camera={{ position: [0, 0, 10], fov: 32 }}
+        camera={{ position: [0, 0, CAMERA_Z], fov: CAMERA_FOV }}
         // Off screen, no frames run at all: the ring doesn't turn and the
         // cards aren't re-placed.
         frameloop={active ? "always" : "never"}

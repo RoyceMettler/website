@@ -7,6 +7,7 @@ import Navbar from "./components/Navbar";
 import { CarouselKeeper } from "./components/CarouselKeepAlive";
 import PageTransition, { getDirection, normalizePath } from "./components/PageTransition";
 import CardPageArrows from "./components/CardPageArrows";
+import EdgeShades from "./components/EdgeShades";
 import HomePage from "./pages/HomePage";
 import About from "./pages/About";
 import Blog from "./pages/Blog";
@@ -53,6 +54,9 @@ function App() {
     // over its right-hand margin instead of squeezing the page, so nothing
     // jumps sideways between Portfolio (no scrollbar) and the other pages.
     <div className="bg-grandbend w-screen min-h-screen phone:min-h-svh">
+      {/* Shading along the window's top and bottom: following the carousel
+          on Portfolio, straight everywhere else. */}
+      <EdgeShades path={path} direction={direction} reduced={reduced} />
       <Navbar />
       {/* Hides page content where it scrolls up behind the navbar. */}
       <div className="nav-cover" aria-hidden="true" />

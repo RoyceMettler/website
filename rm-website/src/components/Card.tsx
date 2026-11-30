@@ -5,9 +5,8 @@ import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import { useNavigate } from "react-router-dom";
 import * as THREE from "three";
+import { CARD_BASE_WIDTH, CARD_BASE_HEIGHT } from "./carouselGeometry";
 
-const BASE_WIDTH = 1800;
-const BASE_HEIGHT = 1200;
 const BASE_BORDER_RADIUS = 100;
 const BASE_FONT_SIZE = 200;
 const BASE_TEXT_SHADOW = 20;
@@ -95,8 +94,8 @@ const Card: React.FC<CardProps> = ({
     }
   });
 
-  const width = BASE_WIDTH * scaleFactor;
-  const height = BASE_HEIGHT * scaleFactor;
+  const width = CARD_BASE_WIDTH * scaleFactor;
+  const height = CARD_BASE_HEIGHT * scaleFactor;
   const borderRadius = `${BASE_BORDER_RADIUS * scaleFactor}px`;
   const fontSize = `${BASE_FONT_SIZE * scaleFactor}px`;
   const textShadow = `${BASE_TEXT_SHADOW * scaleFactor}px ${BASE_TEXT_SHADOW * scaleFactor}px ${BASE_TEXT_SHADOW * scaleFactor}px rgba(0,0,0,0.3)`;
