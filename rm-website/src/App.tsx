@@ -6,16 +6,18 @@ import { AnimatePresence, useReducedMotion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import { CarouselKeeper } from "./components/CarouselKeepAlive";
 import PageTransition, { getDirection, normalizePath } from "./components/PageTransition";
+import CardPageArrows from "./components/CardPageArrows";
+import EdgeShades from "./components/EdgeShades";
 import HomePage from "./pages/HomePage";
 import About from "./pages/About";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 
+import Surge from "./pages/Surge";
 import Vitu from "./pages/Vitu";
 import AIResearch from "./pages/AIResearch";
 import Multimania from "./pages/Multimania";
 import Squingo from "./pages/Squingo";
-import Unipsycho from "./pages/Unipsycho";
 import TechHelp from "./pages/TechHelp";
 import District65 from "./pages/District65";
 import Crafty from "./pages/Crafty";
@@ -52,6 +54,9 @@ function App() {
     // over its right-hand margin instead of squeezing the page, so nothing
     // jumps sideways between Portfolio (no scrollbar) and the other pages.
     <div className="bg-grandbend w-screen min-h-screen phone:min-h-svh">
+      {/* Shading along the window's top and bottom: following the carousel
+          on Portfolio, straight everywhere else. */}
+      <EdgeShades path={path} direction={direction} reduced={reduced} />
       <Navbar />
       {/* Hides page content where it scrolls up behind the navbar. */}
       <div className="nav-cover" aria-hidden="true" />
@@ -65,9 +70,16 @@ function App() {
       <Routes location={location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<About />} />
-        <Route path="/blog" element={<Blog />} />
+        {/* The travel map (pages/Travel.tsx, pages/TravelCountry.tsx,
+            components/WorldMap.tsx and travel/) is built but not live yet;
+            until it is, /travel says Coming Soon. To turn it on, route /travel
+            to Travel and /travel/:slug to TravelCountry, add Travel back to
+            the navbar, and take "(Coming Soon)" off its card. */}
+        <Route path="/travel" element={<Blog />} />
+        <Route path="/blog" element={<Navigate to="/travel" replace />} />
         <Route path="/contact" element={<Contact />} />
 
+        <Route path="/product-ops-at-surge" element={<Surge />} />
         <Route path="/ai-engineer-at-vitu" element={<Vitu />} />
         <Route path="/ai-research" element={<AIResearch />} />
 
@@ -77,19 +89,19 @@ function App() {
         <Route path="/squingo" element={<Navigate to="/squingo/" replace />} />
         <Route path="/squingo/" element={<Squingo />} />
 
-        <Route path="/unipsycho" element={<Navigate to="/unipsycho/" replace />} />
-        <Route path="/unipsycho/" element={<Unipsycho />} />
-        
         <Route path="/tech-help" element={<TechHelp />} />
         <Route path="/district-65" element={<District65 />} />
         <Route path="/crafty" element={<Crafty />} />
         <Route path="/police-complaints" element={<PoliceComplaints />} />
         <Route path="/model-un" element={<ModelUN />} />
-        <Route path="/music" element={<Blog />} />
+        {/* Old links (e.g. the removed /unipsycho and /music pages) go home. */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </PageTransition>
       </AnimatePresence>
       </div>
+      {/* Previous/next arrows on the pages the carousel leads to. */}
+      <CardPageArrows path={path} direction={direction} reduced={reduced} />
     </div>
   );
 }

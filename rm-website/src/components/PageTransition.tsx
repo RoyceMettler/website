@@ -3,16 +3,19 @@
 // Directional page transitions. Portfolio ("/") sits above every other page:
 //   "/"   -> lower : Portfolio leaves upward, the new page rises from below.
 //   lower -> "/"   : the page leaves downward, Portfolio drops in from above.
-//   lower -> lower : a short crossfade with a small vertical nudge.
+//   lower -> lower : a short crossfade with a small vertical nudge, except
+//   card page -> the next/previous card page (the side arrows): the page
+//   leaves to the left/right and the other one comes in from the other side.
 // Direction is derived from the two paths, never from history, so Back and
 // Forward behave the same as clicking a link. A direct load plays nothing.
 
 import React, { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useIsPresent, type Transition, type Variants } from "framer-motion";
+import { motion, type Transition, type Variants } from "framer-motion";
 import ScrollManager from "./ScrollManager";
+import { cardPageStep } from "./CardList";
 import { pageTop } from "../utils/dom";
 
-export type Direction = "none" | "toLower" | "toHome" | "lateral";
+export type Direction = "none" | "toLower" | "toHome" | "lateral" | "toNext" | "toPrev";
 export type TransitionCustom = { direction: Direction; reduced: boolean };
 
 /** "/multimania/" and "/multimania" are the same page. */
@@ -22,15 +25,32 @@ export function getDirection(from: string | null, to: string): Direction {
   if (from === null || from === to) return "none";
   if (from === "/") return "toLower";
   if (to === "/") return "toHome";
+  const step = cardPageStep(from, to);
+  if (step === 1) return "toNext";
+  if (step === -1) return "toPrev";
   return "lateral";
 }
 
-const EXIT: Transition = { duration: 0.35, ease: [0.55, 0, 1, 0.45] };
-const ENTER_SECONDS = 0.5;
-const ENTER: Transition = { duration: ENTER_SECONDS, ease: [0.22, 1, 0.36, 1] };
-const FADE_OUT: Transition = { duration: 0.15, ease: "easeIn" };
+// The slides: leaving accelerates away, arriving decelerates into place.
+export const EXIT_SECONDS = 0.35;
+export const EXIT_EASE = [0.55, 0, 1, 0.45] as const;
+export const ENTER_SECONDS = 0.5;
+export const ENTER_EASE = [0.22, 1, 0.36, 1] as const;
+const FADE_OUT_SECONDS = 0.15;
+export const REDUCED_SECONDS = 0.2;
+
+const EXIT: Transition = { duration: EXIT_SECONDS, ease: EXIT_EASE };
+const ENTER: Transition = { duration: ENTER_SECONDS, ease: ENTER_EASE };
+const FADE_OUT: Transition = { duration: FADE_OUT_SECONDS, ease: "easeIn" };
 const FADE_IN: Transition = { duration: 0.25, ease: "easeOut" };
-const REDUCED: Transition = { duration: 0.2, ease: "linear" };
+const REDUCED: Transition = { duration: REDUCED_SECONDS, ease: "linear" };
+
+/** How long the page that is leaving takes to go, in seconds. */
+export function leaveSeconds(direction: Direction, reduced: boolean): number {
+  if (direction === "none") return 0;
+  if (reduced) return REDUCED_SECONDS;
+  return direction === "lateral" ? FADE_OUT_SECONDS : EXIT_SECONDS;
+}
 
 // Wrapper around a lower page's content. Only lower pages get a transform
 // here: a transform on an ancestor of Portfolio's fixed layers would make
@@ -38,14 +58,19 @@ const REDUCED: Transition = { duration: 0.2, ease: "linear" };
 const lowerPageVariants: Variants = {
   initial: ({ direction, reduced }: TransitionCustom) =>
     direction === "none"
-      ? { opacity: 1, y: "0vh" }
+      ? { opacity: 1, x: "0vw", y: "0vh" }
       : reduced
-        ? { opacity: 0, y: "0vh" }
+        ? { opacity: 0, x: "0vw", y: "0vh" }
         : direction === "lateral"
-          ? { opacity: 0, y: "1.5vh" }
-          : { opacity: 1, y: "100vh" },
+          ? { opacity: 0, x: "0vw", y: "1.5vh" }
+          : direction === "toNext"
+            ? { opacity: 1, x: "100vw", y: "0vh" }
+            : direction === "toPrev"
+              ? { opacity: 1, x: "-100vw", y: "0vh" }
+              : { opacity: 1, x: "0vw", y: "100vh" },
   enter: ({ direction, reduced }: TransitionCustom) => ({
     opacity: 1,
+    x: "0vw",
     y: "0vh",
     transition: reduced ? REDUCED : direction === "lateral" ? FADE_IN : ENTER,
   }),
@@ -54,7 +79,11 @@ const lowerPageVariants: Variants = {
       ? { opacity: 0, transition: REDUCED }
       : direction === "toHome"
         ? { y: "100vh", transition: EXIT }
-        : { opacity: 0, y: "-1.5vh", transition: FADE_OUT },
+        : direction === "toNext"
+          ? { x: "-100vw", transition: EXIT }
+          : direction === "toPrev"
+            ? { x: "100vw", transition: EXIT }
+            : { opacity: 0, y: "-1.5vh", transition: FADE_OUT },
 };
 
 // Portfolio's wrapper only ever fades (reduced motion); the slide is done by
@@ -114,10 +143,12 @@ const clipToViewport = (el: HTMLElement) => {
 
 /**
  * For a sliding element that is in the normal page flow (not position:fixed):
- * while it slides out, and while it slides in at a scrolled position, show
- * only the one screenful that is (or will be) in view. Otherwise a long page
- * drags the content above or below the viewport through view during the
- * slide, which reads as a scroll rather than the page leaving or arriving.
+ * while it slides in at a scrolled position, show only the one screenful it
+ * lands on, rather than dragging the content above or below that through
+ * view on the way. A page sliding out is left whole: a scrolled-down page
+ * dropping away for Portfolio then shows what was above it coming back into
+ * view, like the page scrolling itself back up, instead of a slice cut off at
+ * the top of the window.
  */
 export function useViewportSliceClip(
   ref: React.RefObject<HTMLElement | null>,
@@ -125,9 +156,7 @@ export function useViewportSliceClip(
   /** False for a layer mounted after the page arrived (layout switch). */
   arriving = true
 ) {
-  const isPresent = useIsPresent();
   const { direction, reduced } = useContext(PageTransitionContext);
-  const leaving = useRef(false);
 
   // Arriving from above (Portfolio coming back), possibly at a scrolled
   // position: ScrollManager has already set the scroll (its layout effect runs
@@ -139,7 +168,7 @@ export function useViewportSliceClip(
     clipToViewport(el);
     // Lift it once the slide is done, or as soon as the visitor scrolls.
     const unclip = () => {
-      if (!leaving.current) el.style.clipPath = "";
+      el.style.clipPath = "";
       cleanup();
     };
     const timer = setTimeout(unclip, (ENTER_SECONDS + 0.1) * 1000);
@@ -154,19 +183,6 @@ export function useViewportSliceClip(
     // Mount only: the slice is fixed when the page arrives.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // Leaving: freeze the slice that is on screen when the exit starts.
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!enabled || isPresent || !el) return;
-    leaving.current = true;
-    clipToViewport(el);
-    // If the page comes back mid-exit (navigating straight back), unclip.
-    return () => {
-      leaving.current = false;
-      el.style.clipPath = "";
-    };
-  }, [enabled, isPresent, ref]);
 }
 
 type Props = {

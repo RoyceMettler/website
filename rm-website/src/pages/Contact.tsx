@@ -53,19 +53,19 @@ const Contact: React.FC = () => {
   const isTallPhone = useMediaQuery(TALL_PHONE_MEDIA);
   return (
     <div className="relative min-h-screen phone:min-h-svh">
-      <div className="relative z-10 flex items-center justify-center min-h-screen phone:min-h-svh py-[var(--page-top)] px-4 phone:pt-[5.25rem] phone:pb-4">
+      <div className="relative z-10 flex items-center justify-center min-h-screen phone:min-h-svh py-[var(--page-top)] px-4 phone:pt-[5.25rem] phone:pb-16">
         <TiltWrapper maxTilt={1} transitionSpeed={1000} hoverScaleEffect>
           <motion.div
             initial={spawn.initial}
             animate={spawn.animate}
-            className="w-[min(90vw,theme(maxWidth.6xl))] mx-auto bg-black/70 p-10 md:p-16 phone:p-5 tall-phone:p-6 rounded-3xl shadow-2xl overflow-hidden phone:flex phone:flex-col phone:justify-evenly phone:min-h-[calc(100svh-6.25rem)]"
+            className="w-[min(calc(100vw-11rem),theme(maxWidth.6xl))] phone:w-[90vw] mx-auto bg-black/70 p-10 md:p-16 phone:p-5 tall-phone:p-6 rounded-3xl shadow-2xl overflow-hidden phone:flex phone:flex-col phone:justify-evenly phone:min-h-[calc(100svh-9.25rem)]"
           >
             <motion.h2
               custom={0}
               variants={textVariant}
               className="text-3xl phone:text-2xl tall-phone:text-3xl font-semibold text-indigo-300 mb-8 phone:mb-0 text-center phone:text-balance"
             >
-              Get in Contact With Me
+              Get in Touch
             </motion.h2>
 
             <motion.div
@@ -74,7 +74,7 @@ const Contact: React.FC = () => {
               className="text-center mb-12 phone:mb-0"
             >
               <p className="text-gray-200 text-lg phone:text-base tall-phone:text-lg mb-8 phone:mb-4 tall-phone:mb-6">
-                The best way to contact me is to just send me an email!
+                Email is the best way to reach me.
               </p>
 
               <div className="flex justify-center">
@@ -100,7 +100,7 @@ const Contact: React.FC = () => {
               className="border-t border-gray-700 pt-8 phone:pt-4 tall-phone:pt-7"
             >
               <p className="text-gray-300 text-center mb-6 phone:mb-3 tall-phone:mb-5 font-medium">
-                Or connect with me on social media:
+                Or find me here:
               </p>
               <div className="flex justify-center space-x-8">
                 {SOCIAL_LINKS.map((item, idx) => {
@@ -123,7 +123,7 @@ const Contact: React.FC = () => {
                         size={isPhone && !isTallPhone ? 32 : 40}
                         className="group-hover:scale-110 transition-transform"
                       />
-                      <span className="text-sm">{label}</span>
+                      <span className="font-sans text-sm font-normal">{label}</span>
                     </motion.a>
                   )
                 })}

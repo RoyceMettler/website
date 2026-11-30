@@ -49,7 +49,7 @@ const HireMeButton: React.FC<InteractiveButtonProps> = ({
 
       <div className="absolute inset-0 flex items-center justify-center">
         <span
-          className={`font-bold text-2xl relative z-10 ${
+          className={`font-sans font-bold text-2xl relative z-10 ${
             outlined ? "text-indigo-500" : "text-black"
           }`}
         >

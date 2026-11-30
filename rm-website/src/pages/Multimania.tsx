@@ -22,7 +22,7 @@ const Multimania: React.FC = () => {
   const spawn = usePageSpawn();
   return (
     <div className="relative z-10 pt-[var(--page-top)] pb-20 min-h-screen text-white overflow-hidden">
-      <div className="w-full px-12 md:px-20 lg:px-32">
+      <div className="w-full px-12 md:px-24 lg:px-40">
         <motion.div
           initial={spawn.initial}
           animate={spawn.animate}
@@ -79,24 +79,29 @@ const Multimania: React.FC = () => {
 Note: If the game is very laggy, try switching to Firefox.</motion.p>
 
           <motion.p custom={4} variants={textVariant} className="text-3xl font-semibold leading-relaxed">
-How to play: You need a mouse and keyboard for this game! In Multimania you must do four separate tasks at the same time. In easy mode, these  tasks appear one at a time. In hard mode, they are all there from the beginning. The upper left game is Pong. <span className="bold">Use the left and right arrows</span> to move the pong paddle back and forth, never letting the ball touch the bottom. The upper right game is Dodge. <span className="bold">Use the up and down arrows</span> to dodge the incoming spikes. The bottom left game is Flappy Bird. <span className="bold">Use the space bar</span> to flap the ball up, avoiding the pipes. The bottom right game is Capture Points. <span className="bold">Use WASD</span> to move the ball and capture the points before they expire.          </motion.p>
+            How to play: You need a mouse and keyboard for this game! In Multimania you play four games at once. In easy mode they appear one at a time, and in hard mode they're all there from the start. The top left game is Pong. <span className="bold">Use the left and right arrows</span> to move the paddle and keep the ball off the bottom. The top right game is Dodge. <span className="bold">Use the up and down arrows</span> to dodge the incoming spikes. The bottom left game is Flappy Bird. <span className="bold">Use the space bar</span> to flap the ball up through the pipes. The bottom right game is Capture Points. <span className="bold">Use WASD</span> to move the ball and grab the points before they expire.
+          </motion.p>
 
           <motion.p custom={5} variants={textVariant}>
-I built this game as an assignment for <a
+            I built this game as an assignment for <a
               href="https://www.mccormick.northwestern.edu/computer-science/academics/courses/descriptions/376.html"
               className="text-indigo-300 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
-            >CS 376: Game Design</a> at Northwestern. It took me about a day to make and was my first real attempt at making a game with Unity. I learned how to use its component system and architect gameplay mechanics using GameObjects, MonoBehaviors, and the event system. This was my first exposure to player movement, collision detection, and interactive game elements, and was SO fun to make.          </motion.p>
+            >CS 376: Game Design</a> at Northwestern. It took about a day and was my first real attempt at making a game in Unity. I learned its component system and how to build gameplay with GameObjects, MonoBehaviours, and the event system. It was also my first time working with player movement, collision detection, and interactive game elements, and it was SO fun to make.
+          </motion.p>
 
           <motion.p custom={6} variants={textVariant}>
-The scripts for the game are all in C# and the scene hierarchy is relatively simple. The most fun part of the design process for me was iterating on the game feel. For instance, in my first implementation of the Flappy Bird section, the pipes had thinner gaps and moved a lot faster, forcing the player to focus all of their attention on that and leading to many Dodge and Capture Point losses. In another version the pong trajectory was random, but after playtesting I realized that a constant horizontal velocity felt a lot better and made the game less impossible.          </motion.p>
+            The scripts are all in C#, and the scene hierarchy is pretty simple. My favorite part was tuning how the game feels. In my first version of Flappy Bird, the gaps between pipes were narrower and the pipes moved much faster, so players had to give it all their attention and kept losing at Dodge and Capture Points. In another version the Pong ball's path was random, but playtesting showed that a constant horizontal speed felt much better and made the game less impossible.
+          </motion.p>
 
           <motion.p custom={7} variants={textVariant}>
-Overall Multimania was really fun, and it is in large part responsible for my hobby of game design. You technically "win" the game if you survive 60 seconds, but my high score is 130 seconds, and I bet that you can beat it!          </motion.p>
+            Multimania was a blast to make, and it's a big part of why game design became a hobby of mine. Technically you "win" if you survive 60 seconds, but my high score is 130 seconds, and I bet you can beat it!
+          </motion.p>
 
 <motion.p custom={8} variants={textVariant}>
-P.S. The bug where toggle music definitely does not start the music at the same time it last paused it is a bug with the WebGL build of the game, because it works perfectly fine in the Unity editor. I'd fix it, but it's too fun to spam the toggle.         </motion.p>
+            P.S. The music toggle doesn't pick the music back up where it paused. That's a bug in the WebGL build, since it works fine in the Unity editor. I'd fix it, but spamming the toggle is too fun.
+          </motion.p>
         </motion.div>
       </div>
     </div>

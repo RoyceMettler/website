@@ -19,6 +19,28 @@
   }
 }
 
+/* Typography: Merriweather Light for the text, Open Sans for headings and
+   the interface (navbar, card titles, buttons, hints), Inconsolata for code.
+   The font files are loaded in main.tsx. */
+@theme {
+  --font-sans: "Open Sans Variable", "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Merriweather Variable", "Merriweather", ui-serif, Georgia, serif;
+  --font-mono: "Inconsolata Variable", "Inconsolata", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-serif);
+    font-weight: 300;
+  }
+  h1, h2, h3, h4, h5, h6, button, input, textarea, select {
+    font-family: var(--font-sans);
+  }
+  b, strong {
+    font-weight: 700;
+  }
+}
+
 :root {
   /* Where a page's content starts: clear of the fixed navbar, with some air
      above the page's title. Pages use it as pt-[var(--page-top)]. */
@@ -29,6 +51,20 @@
      page's own title would be hidden while the page is at the top. */
   --nav-cover-solid: 5.25rem;
   --nav-cover-end: 6.75rem;
+  /* How far Portfolio's carousel sits below the middle of the window.
+     Normally nothing: it is centred. Scrolled down to, at its largest, the
+     tops of the highest cards come within about 21vw of the middle, so on a
+     window short enough for those to run up under the nav cover it moves
+     down just enough to clear it, up to centring it in the part of the
+     window below the cover. */
+  --carousel-shift: clamp(0px, calc(var(--nav-cover-end) + 21vw - 50vh), calc(var(--nav-cover-end) / 2));
+  /* Portfolio's intro card (HeroSection) sits in the space between
+     --page-top and this margin above the bottom of the window, which leaves
+     room for the "Scroll Down" hint below it... */
+  --hero-bottom: 5.5rem;
+  /* ...so its centre is this far below the middle of the window. At the top
+     of the page the carousel lines up with it there (HomePage). */
+  --hero-centre: calc((var(--page-top) - var(--hero-bottom)) / 2);
 }
 
 /* Phones: the bar is shorter and solid; pages start where they always did. */
@@ -128,14 +164,17 @@ html, body {
 
 /* The site's background picture, dimmed. One rule for the background itself
    and for .nav-cover, which only works if it is drawn exactly the same way:
-   change the background here and both follow. */
+   change the background here and both follow. Both are fixed boxes the size
+   of the whole window, scrollbar or not, and the picture is fitted to that
+   box. (Not background-attachment: fixed, which fits it to the part of the
+   window beside the scrollbar instead: the picture then jumped and rescaled
+   whenever a page's scrollbar came or went.) */
 .bg-grandbend::before,
 .nav-cover::before {
   content: '';
   background-image: url('/assets/grandbend.jpg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
   background-repeat: no-repeat;
   filter: brightness(0.1) contrast(0.8) saturate(1.5);
 }
@@ -151,19 +190,17 @@ html, body {
   z-index: -1;
 }
 
-/* Desktop, every page except Portfolio: page content that scrolls up behind
-   the navbar (which is see-through there) is hidden, instead of running into
-   the name and the links.
+/* Desktop: content that goes up behind the navbar (which is see-through
+   there) is hidden, instead of running into the name and the links. That's
+   page text as it scrolls, and on Portfolio the intro card as it lifts away
+   and the tops of the nearest carousel cards.
 
    It is hidden by a copy of the background drawn over the page. The copy is
    laid out over the whole window, exactly like the real background, so the
    two line up and the copy can't be told apart from it; then only its top
    strip is kept, fading out along its lower edge. It sits over the page and
-   under the navbar (z-50).
-
-   ScrollManager sets nav-cover-on on <html> while such a page is mounted. */
+   under the navbar (z-50). */
 .nav-cover {
-  display: none;
   position: fixed;
   top: 0;
   left: 0;
@@ -173,25 +210,34 @@ html, body {
   /* Only the strip exists as far as the mouse is concerned: what is hidden
      under it can't be clicked, and the rest of the page is untouched. */
   clip-path: inset(0 0 calc(100% - var(--nav-cover-end)) 0);
-}
-
-html.nav-cover-on .nav-cover {
-  display: block;
+  /* Faded out along the strip's lower edge, as one layer: the background
+     copy and the copy of the shading on it (.shade-strip) together. */
+  -webkit-mask-image: linear-gradient(to bottom, black var(--nav-cover-solid), transparent var(--nav-cover-end));
+  mask-image: linear-gradient(to bottom, black var(--nav-cover-solid), transparent var(--nav-cover-end));
 }
 
 .nav-cover::before {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(to bottom, black var(--nav-cover-solid), transparent var(--nav-cover-end));
-  mask-image: linear-gradient(to bottom, black var(--nav-cover-solid), transparent var(--nav-cover-end));
 }
 
 /* Phones: the navbar has its own dark, blurred strip; nothing more needed. */
 @media (max-width: 47.99rem), (pointer: coarse) and (max-height: 31.24rem) {
-  html.nav-cover-on .nav-cover {
+  .nav-cover {
     display: none;
   }
 }
+
+/* A copy of the background shading (EdgeShades) inside .nav-cover, on its
+   copy of the background, so the shading carries on under the navbar
+   instead of stopping where the strip begins. (Inside it rather than over
+   it: faded out as separate layers, the two let a light line through.) */
+.shade-strip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 
 .no-scrollbar {
   scrollbar-width: none !important;
