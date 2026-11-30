@@ -36,11 +36,12 @@ const HeroPhoto: React.FC = () => {
 };
 
 // Desktop: the card sits between the top of the page content (just under
-// the navbar) and this margin above the bottom of the window. The margin
-// leaves room for the "Scroll Down" hint (ScrollIndicator, bottom-10) with a
-// clear gap above it, so the hint can fade out before the card ever reaches
-// it on a window too short for the card.
-const HERO_BOTTOM = "5.5rem";
+// the navbar) and this margin above the bottom of the window (--hero-bottom
+// in App.css, 5.5rem). The margin leaves room for the "Scroll Down" hint
+// (ScrollIndicator, bottom-10) with a clear gap above it, so the hint can
+// fade out before the card ever reaches it on a window too short for the
+// card.
+const HERO_BOTTOM = "var(--hero-bottom)";
 
 // Desktop card sizes, all following the window's height:
 //   --hero-room         the height the card can use

@@ -53,8 +53,10 @@ function DesktopHome({ relayout }: { relayout: boolean }) {
   // small upward scrolls reliably reveal the hero in production builds.
   const heroOffsetY = Math.min(scrollOpacity, 300);
   const normalizedProgress = Math.min(scrollProgress, 1);
-  const carouselScale = 1 + 0.2 * Math.pow(normalizedProgress, 5);
-  const carouselOpacity = 0.6 + 0.4 * Math.pow(normalizedProgress, 5);
+  // 0 at the top of the page, 1 scrolled down to the carousel.
+  const settle = Math.pow(normalizedProgress, 5);
+  const carouselScale = 1 + 0.2 * settle;
+  const carouselOpacity = 0.6 + 0.4 * settle;
   // HeroSection fades out over the first 300px of scroll. Past that it's
   // invisible, so hide it for real (it would otherwise still catch hovers and
   // clicks over the top of the cards), and only then allow the drag hint.
@@ -97,11 +99,14 @@ function DesktopHome({ relayout }: { relayout: boolean }) {
         <div
           className="w-full z-[5] absolute"
           style={{
-            // Centred in the window, except on a window so short that the
-            // nearest cards' tops would run up under the nav cover (which
-            // hides the top strip): then the first translate moves it down
-            // just enough to clear it (--carousel-shift in App.css).
-            transform: `translateY(var(--carousel-shift)) scale(${carouselScale}) translateY(${showCarousel ? '0' : '-110vh'})`,
+            // The first translate places the carousel. At the top of the
+            // page: centred on the intro card (--hero-centre), so the ring
+            // runs evenly behind it. Scrolled down to it: centred in the
+            // window, except on a window so short that the nearest cards'
+            // tops would run up under the nav cover, where it moves down
+            // just enough to clear it (--carousel-shift). In between, it
+            // settles from one to the other as it zooms.
+            transform: `translateY(calc(var(--hero-centre) * ${(1 - settle).toFixed(4)} + var(--carousel-shift) * ${settle.toFixed(4)})) scale(${carouselScale}) translateY(${showCarousel ? '0' : '-110vh'})`,
             opacity: showCarousel ? carouselOpacity : 0,
             transition: settled
               ? 'transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease-out'

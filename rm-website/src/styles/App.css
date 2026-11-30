@@ -58,6 +58,13 @@
      down just enough to clear it, up to centring it in the part of the
      window below the cover. */
   --carousel-shift: clamp(0px, calc(var(--nav-cover-end) + 21vw - 50vh), calc(var(--nav-cover-end) / 2));
+  /* Portfolio's intro card (HeroSection) sits in the space between
+     --page-top and this margin above the bottom of the window, which leaves
+     room for the "Scroll Down" hint below it... */
+  --hero-bottom: 5.5rem;
+  /* ...so its centre is this far below the middle of the window. At the top
+     of the page the carousel lines up with it there (HomePage). */
+  --hero-centre: calc((var(--page-top) - var(--hero-bottom)) / 2);
 }
 
 /* Phones: the bar is shorter and solid; pages start where they always did. */
